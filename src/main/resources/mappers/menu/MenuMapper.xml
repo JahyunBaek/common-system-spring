@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.commonsystem.menu.mapper.MenuMapper">
+
+  <select id="selectAll" resultType="com.example.commonsystem.menu.model.MenuRecord">
+    SELECT menu_id AS menuId,
+           parent_menu_id AS parentMenuId,
+           menu_name AS menuName,
+           path,
+           icon,
+           sort_order AS sortOrder,
+           use_yn AS useYn,
+           is_admin_menu AS adminMenu
+    FROM sys_menu
+    ORDER BY parent_menu_id NULLS FIRST, sort_order, menu_id
+  </select>
+
+  <select id="selectById" resultType="com.example.commonsystem.menu.model.MenuRecord">
+    SELECT menu_id AS menuId,
+           parent_menu_id AS parentMenuId,
+           menu_name AS menuName,
+           path,
+           icon,
+           sort_order AS sortOrder,
+           use_yn AS useYn,
+           is_admin_menu AS adminMenu
+    FROM sys_menu
+    WHERE menu_id = #{menuId}
+    LIMIT 1
+  </select>
+
+  <insert id="insert" parameterType="com.example.commonsystem.menu.model.MenuRecord" useGeneratedKeys="true" keyProperty="menuId" keyColumn="menu_id">
+    INSERT INTO sys_menu(parent_menu_id, menu_name, path, icon, sort_order, use_yn, is_admin_menu)
+    VALUES (#{parentMenuId}, #{menuName}, #{path}, #{icon}, #{sortOrder}, #{useYn}, #{adminMenu})
+  </insert>
+
+  <update id="update" parameterType="com.example.commonsystem.menu.model.MenuRecord">
+    UPDATE sys_menu
+    SET parent_menu_id = #{parentMenuId},
+        menu_name = #{menuName},
+        path = #{path},
+        icon = #{icon},
+        sort_order = #{sortOrder},
+        use_yn = #{useYn},
+        is_admin_menu = #{adminMenu}
+    WHERE menu_id = #{menuId}
+  </update>
+
+  <delete id="delete">
+    DELETE FROM sys_menu WHERE menu_id = #{menuId}
+  </delete>
+
+  <update id="updateParentAndSort">
+    UPDATE sys_menu
+    SET parent_menu_id = #{parentMenuId},
+        sort_order = #{sortOrder}
+    WHERE menu_id = #{menuId}
+  </update>
+
+</mapper>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.commonsystem.commoncode.mapper.CommonCodeMapper">
+
+  <select id="selectGroups" resultType="com.example.commonsystem.commoncode.model.CodeGroupRecord">
+    SELECT group_code AS groupCode,
+           group_name AS groupName,
+           description,
+           use_yn AS useYn,
+           sort_order AS sortOrder
+    FROM cmn_code_group
+    ORDER BY sort_order, group_code
+  </select>
+
+  <select id="selectGroup" resultType="com.example.commonsystem.commoncode.model.CodeGroupRecord">
+    SELECT group_code AS groupCode,
+           group_name AS groupName,
+           description,
+           use_yn AS useYn,
+           sort_order AS sortOrder
+    FROM cmn_code_group
+    WHERE group_code = #{groupCode}
+  </select>
+
+  <insert id="insertGroup" parameterType="com.example.commonsystem.commoncode.model.CodeGroupRecord">
+    INSERT INTO cmn_code_group(group_code, group_name, description, use_yn, sort_order)
+    VALUES (#{groupCode}, #{groupName}, #{description}, #{useYn}, #{sortOrder})
+  </insert>
+
+  <update id="updateGroup" parameterType="com.example.commonsystem.commoncode.model.CodeGroupRecord">
+    UPDATE cmn_code_group
+    SET group_name = #{groupName},
+        description = #{description},
+        use_yn = #{useYn},
+        sort_order = #{sortOrder}
+    WHERE group_code = #{groupCode}
+  </update>
+
+  <delete id="deleteGroup">
+    DELETE FROM cmn_code_group WHERE group_code = #{groupCode}
+  </delete>
+
+  <select id="selectCodesByGroup" resultType="com.example.commonsystem.commoncode.model.CodeRecord">
+    SELECT group_code AS groupCode,
+           code,
+           value,
+           use_yn AS useYn,
+           sort_order AS sortOrder,
+           description
+    FROM cmn_code
+    WHERE group_code = #{groupCode}
+    ORDER BY sort_order, code
+  </select>
+
+  <insert id="insertCode" parameterType="com.example.commonsystem.commoncode.model.CodeRecord">
+    INSERT INTO cmn_code(group_code, code, value, use_yn, sort_order, description)
+    VALUES (#{groupCode}, #{code}, #{value}, #{useYn}, #{sortOrder}, #{description})
+  </insert>
+
+  <update id="updateCode" parameterType="com.example.commonsystem.commoncode.model.CodeRecord">
+    UPDATE cmn_code
+    SET value = #{value},
+        use_yn = #{useYn},
+        sort_order = #{sortOrder},
+        description = #{description}
+    WHERE group_code = #{groupCode}
+      AND code = #{code}
+  </update>
+
+  <delete id="deleteCode">
+    DELETE FROM cmn_code WHERE group_code = #{groupCode} AND code = #{code}
+  </delete>
+
+  <delete id="deleteCodesByGroup">
+    DELETE FROM cmn_code WHERE group_code = #{groupCode}
+  </delete>
+
+</mapper>

@@ -1,0 +1,47 @@
+### Gradle ###
+.gradle/
+build/
+
+### Spring Boot / Java ###
+logs/
+*.log
+*.pid
+*.hprof
+hs_err_pid*
+
+### IntelliJ / JetBrains ###
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+.run/
+
+### VS Code / Cursor ###
+.vscode/
+
+# Cursor Project Rules를 팀에서 쓰면 커밋 권장:
+# (Project rules는 .cursor/rules 아래에 있고 버전관리 대상으로 안내됨) 
+# :contentReference[oaicite:1]{index=1}
+.cursor/*
+!.cursor/rules/
+!.cursor/rules/**
+!.cursorignore
+
+### Eclipse / STS ###
+.classpath
+.project
+.settings/
+bin/
+
+### OS ###
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+### Env / Secrets (권장) ###
+.env
+.env.*.local
+# 로컬에서만 쓰는 스프링 설정 파일이 있다면(팀 정책에 따라)
+# src/main/resources/application-local.yml
+# src/main/resources/application-*.local.yml

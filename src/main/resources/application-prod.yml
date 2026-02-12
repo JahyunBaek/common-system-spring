@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD}
+
+  sql:
+    init:
+      mode: never
+
+app:
+  jwt:
+    issuer: ${JWT_ISSUER:common-system}
+    secret: ${JWT_SECRET}
+    access-minutes: ${JWT_ACCESS_MINUTES:5}
+    refresh-minutes: ${JWT_REFRESH_MINUTES:60}
+  cookie:
+    secure: true
+    same-site: "Lax"

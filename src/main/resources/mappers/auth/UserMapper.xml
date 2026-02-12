@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.commonsystem.auth.mapper.UserMapper">
+
+  <select id="selectByUsername" parameterType="string" resultType="com.example.commonsystem.auth.model.UserRecord">
+    SELECT user_id AS userId,
+           username,
+           password_hash AS passwordHash,
+           display_name AS displayName,
+           role_code AS roleCode,
+           use_yn AS useYn
+    FROM sys_user
+    WHERE username = #{username}
+    LIMIT 1
+  </select>
+
+  <select id="selectById" parameterType="long" resultType="com.example.commonsystem.auth.model.UserRecord">
+    SELECT user_id AS userId,
+           username,
+           password_hash AS passwordHash,
+           display_name AS displayName,
+           role_code AS roleCode,
+           use_yn AS useYn
+    FROM sys_user
+    WHERE user_id = #{userId}
+    LIMIT 1
+  </select>
+
+  <update id="updateLastLoginAt">
+    UPDATE sys_user
+    SET last_login_at = now()
+    WHERE user_id = #{userId}
+  </update>
+
+</mapper>

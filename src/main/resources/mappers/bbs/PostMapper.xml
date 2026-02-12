@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.commonsystem.bbs.mapper.PostMapper">
+
+  <select id="countByBoard" resultType="long">
+    SELECT COUNT(*)
+    FROM bbs_post
+    WHERE board_id = #{boardId}
+      AND deleted_yn = false
+  </select>
+
+  <select id="selectByBoardPaged" resultType="com.example.commonsystem.bbs.dto.PostListItem">
+    SELECT p.post_id AS postId,
+           p.board_id AS boardId,
+           p.title,
+           p.view_count AS viewCount,
+           p.is_notice AS notice,
+           u.display_name AS authorName,
+           p.created_at AS createdAt
+    FROM bbs_post p
+    LEFT JOIN sys_user u ON u.user_id = p.created_by
+    WHERE p.board_id = #{boardId}
+      AND p.deleted_yn = false
+    ORDER BY p.is_notice DESC, p.created_at DESC, p.post_id DESC
+    LIMIT #{limit} OFFSET #{offset}
+  </select>
+
+  <insert id="insert">
+    INSERT INTO bbs_post(board_id, title, content, is_notice, created_by, updated_by)
+    VALUES (#{boardId}, #{title}, #{content}, #{notice}, #{createdBy}, #{createdBy})
+  </insert>
+
+  <select id="selectDetail" resultType="com.example.commonsystem.bbs.dto.PostDetail">
+    SELECT p.post_id AS postId,
+           p.board_id AS boardId,
+           p.title,
+           p.content,
+           p.view_count AS viewCount,
+           p.is_notice AS notice,
+           p.created_by AS createdBy,
+           u.display_name AS authorName,
+           p.created_at AS createdAt,
+           p.updated_at AS updatedAt
+    FROM bbs_post p
+    LEFT JOIN sys_user u ON u.user_id = p.created_by
+    WHERE p.post_id = #{postId}
+      AND p.deleted_yn = false
+    LIMIT 1
+  </select>
+
+  <update id="incrementView">
+    UPDATE bbs_post
+    SET view_count = view_count + 1
+    WHERE post_id = #{postId}
+  </update>
+
+  <select id="selectOwner" resultType="long">
+    SELECT created_by
+    FROM bbs_post
+    WHERE post_id = #{postId}
+      AND deleted_yn = false
+  </select>
+
+  <update id="update">
+    UPDATE bbs_post
+    SET title = #{title},
+        content = #{content},
+        is_notice = #{notice},
+        updated_by = #{updatedBy}
+    WHERE post_id = #{postId}
+      AND deleted_yn = false
+  </update>
+
+  <update id="softDelete">
+    UPDATE bbs_post
+    SET deleted_yn = true,
+        deleted_at = now(),
+        updated_by = #{updatedBy}
+    WHERE post_id = #{postId}
+      AND deleted_yn = false
+  </update>
+
+</mapper>

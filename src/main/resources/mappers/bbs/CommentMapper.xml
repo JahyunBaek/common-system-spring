@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.commonsystem.bbs.mapper.CommentMapper">
+
+  <select id="selectByPost" resultType="com.example.commonsystem.bbs.dto.CommentItem">
+    SELECT c.comment_id AS commentId,
+           c.post_id AS postId,
+           c.parent_comment_id AS parentCommentId,
+           c.content,
+           c.deleted_yn AS deleted,
+           u.display_name AS authorName,
+           c.created_by AS createdBy,
+           c.created_at AS createdAt
+    FROM bbs_comment c
+    LEFT JOIN sys_user u ON u.user_id = c.created_by
+    WHERE c.post_id = #{postId}
+    ORDER BY c.created_at ASC, c.comment_id ASC
+  </select>
+
+  <insert id="insert">
+    INSERT INTO bbs_comment(post_id, parent_comment_id, content, created_by, updated_by)
+    VALUES (#{postId}, #{parentCommentId}, #{content}, #{createdBy}, #{createdBy})
+  </insert>
+
+  <select id="selectOwner" resultType="long">
+    SELECT created_by
+    FROM bbs_comment
+    WHERE comment_id = #{commentId}
+  </select>
+
+  <update id="update">
+    UPDATE bbs_comment
+    SET content = #{content},
+        updated_by = #{updatedBy}
+    WHERE comment_id = #{commentId}
+  </update>
+
+  <update id="softDelete">
+    UPDATE bbs_comment
+    SET deleted_yn = true,
+        deleted_at = now(),
+        updated_by = #{updatedBy}
+    WHERE comment_id = #{commentId}
+  </update>
+
+</mapper>
